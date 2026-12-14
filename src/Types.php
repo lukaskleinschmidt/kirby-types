@@ -235,13 +235,19 @@ class Types
     {
         $target = new ReflectionClass(Field::class);
 
-        $this->addFieldMethods(
-            $this->app->core()->fieldMethods(), $target
-        );
+        $core = $this->app->core();
 
-        $this->addFieldMethodAliases(
-            $this->app->core()->fieldMethodAliases(), $target
-        );
+        if (method_exists($core, 'fieldMethods')) {
+            $this->addFieldMethods(
+                $this->app->core()->fieldMethods(), $target
+            );
+        }
+
+        if (method_exists($core, 'fieldMethodAliases')) {
+            $this->addFieldMethodAliases(
+                $this->app->core()->fieldMethodAliases(), $target
+            );
+        }
 
         foreach ($this->app->plugins() as $plugin) {
             $extends = $plugin->extends();

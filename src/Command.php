@@ -9,7 +9,7 @@ use League\CLImate\CLImate;
 
 class Command
 {
-    protected static $version = '2.0.1';
+    protected static $version = '2.1.0';
 
     protected array $options = [];
 
